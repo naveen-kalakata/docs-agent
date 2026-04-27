@@ -1,6 +1,29 @@
 # docs-agent
 
-Document Q&A with RAG pipeline
+> **📚 Status:** Code complete, scaffolded with `agentic_rag` template. **Datastore provisioning + Cloud Run deploy still pending** (Vertex AI Search datastore via Terraform). Live URL coming soon.
+
+A Google ADK agent template for **retrieval-augmented Q&A** grounded in a Vertex AI Search datastore. Other two agents in this portfolio are already deployed; this one is mid-build.
+
+**Stack**
+- Google ADK with the `agentic_rag` template
+- Gemini 2.5 Flash via Vertex AI
+- **Vertex AI Search** (Discovery Engine) datastore for retrieval grounding
+- Terraform infra under `deployment/terraform/single-project/` — provisions datastore, IAM, storage bucket, telemetry pipeline
+- Cloud Run target
+
+**Provisioning steps (next session):**
+```bash
+agents-cli infra datastore       # creates the Vertex AI Search datastore (Terraform)
+agents-cli data-ingestion        # ingests sample_data/getting_started.pdf
+agents-cli deploy                # builds + deploys to Cloud Run
+```
+
+Sister repos (already deployed):
+- [caveman-agent](https://github.com/naveen-kalakata/caveman-agent) — text compression, browser chat UI
+- [oracle-agent](https://github.com/naveen-kalakata/oracle-agent) — A2A protocol-enabled
+
+---
+
 Agent generated with `agents-cli` version `0.1.1`
 
 ## Project Structure
